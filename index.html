@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#150f1f">
+<title>Para Bia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#150f1f;--ink:#f4e9dc;--rose:#f0a3ae;--gold:#e9c98f;--mist:#b9a9c9;--serif:"Newsreader",Georgia,serif;--hand:"Caveat","Segoe Script",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 1.2rem/1.7 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12svh 1.5rem;text-align:center}
+.glow{background:radial-gradient(60% 40% at 50% 45%,rgba(240,163,174,.17),transparent 70%)}
+h1{font-weight:300;font-style:italic;font-size:clamp(4.5rem,24vw,10rem);line-height:1;letter-spacing:-.02em;text-shadow:0 0 40px rgba(240,163,174,.35);margin:.2rem 0 1.4rem}
+h2{font-weight:300;font-style:italic;font-size:clamp(2rem,8vw,3.2rem);line-height:1.15;margin-bottom:1.6rem}
+.hand{font-family:var(--hand);font-size:1.6rem;color:var(--rose);line-height:1.2}
+.sub{color:var(--mist);margin-bottom:2.4rem}
+button,.vid{font:italic 400 1.15rem var(--serif);cursor:pointer;text-decoration:none}
+#go{background:none;color:var(--ink);border:1px solid var(--rose);border-radius:99px;padding:.8rem 2rem}
+#go:hover,#go:focus-visible{background:rgba(240,163,174,.15)}
+.txt{display:block;padding:20svh 1.5rem}
+.lines{max-width:32rem;margin:0 auto}
+.ln{opacity:.2;margin:0 0 1.7rem;transition:opacity 1.2s ease}
+.ln.on{opacity:1}
+.lines.c{text-align:center}
+.lines.l .ln{text-align:left;font-size:1.15rem;line-height:1.8;margin-bottom:2.2rem}
+.ln.big{font-style:italic;font-size:1.75rem;line-height:1.35;color:var(--gold);margin:3rem 0;text-align:center}
+.lines.l .ln.big{font-size:1.75rem;line-height:1.35}
+.lab{text-align:center;margin-bottom:3rem}
+#gal{display:flex;flex-direction:column;align-items:center;gap:2.6rem;margin-top:2rem}
+.pol{width:min(82vw,340px);background:#f6eee4;padding:12px 12px 14px;border-radius:3px;transform:rotate(var(--r));box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.pol img,.ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;cursor:zoom-in;background:#e5d8cb}
+.ph{display:grid;place-items:center;color:#8d7a86;font-style:italic;cursor:default}
+.pol figcaption{font-family:var(--hand);font-size:1.5rem;line-height:1.15;color:#3a2a3f;padding-top:.7rem}
+#cont{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;width:min(100%,26rem);margin:1rem 0 2.4rem}
+#cont b{display:block;font-weight:300;font-size:clamp(2rem,10vw,3.2rem);line-height:1.1;font-variant-numeric:tabular-nums;color:var(--gold)}
+#cont span{font-size:.95rem;color:var(--mist)}
+.tl{max-width:24rem;border-left:1px solid rgba(240,163,174,.4);padding-left:1.4rem;text-align:left}
+.tl div{margin-bottom:1.4rem}
+.tl div:last-child{margin:0}
+.tl .hand{display:block}
+.vid{display:inline-block;margin:1.6rem 0 1rem;padding:1.15rem 2.4rem;border-radius:99px;color:#2b1630;font-size:1.3rem;background:linear-gradient(135deg,var(--rose),var(--gold));box-shadow:0 0 30px rgba(240,163,174,.5);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 60px rgba(240,163,174,.85);transform:scale(1.04)}}
+.sig{margin-top:3.4rem;color:var(--mist)}
+#lb{position:fixed;inset:0;z-index:20;background:rgba(10,6,16,.94);display:none;place-items:center;padding:1rem}
+#lb.on{display:grid}
+#lb img{max-width:100%;max-height:92svh;border-radius:3px}
+.bh{position:fixed;z-index:9;color:var(--rose);pointer-events:none;animation:fly 1.3s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div id="lb"><img alt=""></div>
+<main>
+
+<section class="glow" id="hero">
+  <p class="hand">pra você, meu amor</p>
+  <h1 data-nome>Bia</h1>
+  <p class="sub">Tem coisas que eu preciso que você saiba.<br>Lê com calma, até o final.</p>
+  <button id="go">Começar a ler</button>
+</section>
+
+<section class="txt" id="carta">
+  <div class="lines l" id="l2"></div>
+</section>
+
+<section id="fotos">
+  <h2>A gente, em fotos.</h2>
+  <div id="gal"></div>
+</section>
+
+<section class="glow" id="tempo">
+  <p>Desde <span id="desde"></span></p>
+  <h2>a gente já viveu</h2>
+  <div id="cont">
+    <div><b id="cd">0</b><span>dias</span></div>
+    <div><b id="ch">00</b><span>horas</span></div>
+    <div><b id="cm">00</b><span>minutos</span></div>
+    <div><b id="cs">00</b><span>segundos</span></div>
+  </div>
+</section>
+
+<section class="glow" id="final">
+  <div class="lines c" id="l3"></div>
+  <a class="vid" id="vid" href="#" target="_blank" rel="noopener">▶ Assistir ao meu vídeo</a>
+  <p class="hand">(coloque o fone e o som no máximo)</p>
+  <p class="sig">Com todo o meu amor,<br><span class="hand" id="eu"></span></p>
+</section>
+
+</main>
+<script>
+/* ===== EDITE AQUI ===== */
+const C={
+ nome:"Bia",
+ eu:"Jorge André",
+ inicio:"2026-08-10T00:00:00",
+ video:"COLE_AQUI_O_LINK_DO_VIDEO",
+ fotos:[
+  {src:"fotos/IMG_7579.jpeg",txt:"O dia em que eu finalmente te encontrei"},
+  {src:"fotos/IMG_7706.jpeg",txt:"Parceira pra qualquer lugar"},
+  {src:"fotos/IMG_8184.jpeg",txt:"O seu abraço é o meu lugar favorito"},
+  {src:"fotos/B10C36AD-B23C-4371-AB37-F4EACF751143.jpeg",txt:"Com você, qualquer lugar vira festa"},
+  {src:"fotos/IMG_8850.jpeg",txt:"Esse sorriso me desmonta"}
+ ],
+ /* começo com * = linha destacada */
+ carta:[
+  "Sabe, às vezes eu queria muito que você pudesse se enxergar pelos meus olhos, nem que fosse por alguns minutos. Queria que você conseguisse olhar pra si mesma e enxergar tudo aquilo que eu vejo em você, porque tenho a impressão de que, depois de tantas coisas que viveu, você acabou se acostumando a enxergar muito mais suas próprias defesas do que a pessoa linda que existe por trás delas.",
+  "E sabe o que mais mexe comigo? Pensar que, em algum momento da sua vida, você foi apenas uma garotinha que queria ser amada, que queria confiar em alguém sem precisar ter medo, que queria poder se entregar sem ficar imaginando quando aquilo tudo iria acabar. Uma garotinha que provavelmente só queria receber o mesmo carinho que oferecia, mas que acabou aprendendo da pior maneira que nem todo mundo sabe cuidar daquilo que recebe.",
+  "E eu queria muito que você soubesse que não precisava ter se tornado essa mulher tão desconfiada pra merecer respeito. Não precisava aprender a esconder o que sente, a não demonstrar tanto, a fingir que não se importa ou a guardar tudo pra si só porque algumas pessoas não souberam valorizar seu coração. Você não tinha que ter passado por tudo isso pra aprender que merece ser amada.",
+  "Eu sei que não sou capaz de mudar o que aconteceu antes de mim, e talvez essa seja uma das coisas que mais gostaria de poder fazer. Queria poder voltar em cada momento em que você se sentiu insuficiente, em cada noite em que precisou chorar sozinha, em cada situação em que alguém fez você questionar seu próprio valor, e te lembrar que o problema nunca foi você. Que você nunca precisou ser diferente, menos sentimental, menos carinhosa ou menos você pra que alguém soubesse te amar.",
+  "E eu não quero que você precise me provar que é forte o tempo inteiro. Não quero que esconda quando estiver triste, que disfarce quando alguma coisa te machucar ou que sinta vergonha de demonstrar que precisa de carinho. Eu quero conhecer até os seus dias difíceis, quero estar presente quando seu sorriso não estiver tão fácil, quero que você tenha a liberdade de simplesmente ser você, sem precisar pensar se isso vai fazer alguém ir embora.",
+  "Talvez eu nunca consiga entender completamente tudo que se passou dentro de você, mas quero aprender, quero conhecer cada pedacinho da sua história e, principalmente, quero que você perceba que não precisa continuar vivendo como se estivesse esperando alguém te machucar novamente.",
+  "Porque, sinceramente, eu não quero amar apenas essa mulher que aprendeu a ser forte, que sabe se defender e que tenta não demonstrar quando alguma coisa dói. Eu também quero conhecer aquela garotinha que ainda existe aí dentro, que merece receber carinho sem precisar implorar, que merece ser prioridade sem precisar disputar espaço e que merece ouvir todos os dias o quanto é especial, sem precisar fazer absolutamente nada pra merecer isso.",
+  "E se existe algo que eu espero conseguir construir com você, é uma história em que, pela primeira vez em muito tempo, você não precise ter medo de gostar demais, de demonstrar demais ou de sentir demais. Quero que você descubra que pode amar sem viver esperando o momento em que tudo vai desmoronar.",
+  "Eu sei que palavras são fáceis, e que provavelmente você já ouviu muitas coisas bonitas de pessoas que depois fizeram exatamente o contrário. Por isso, não quero que você acredite em mim apenas pelo que estou escrevendo agora. Quero que o tempo, minhas atitudes e a maneira como eu cuido de você te mostrem que tudo isso é de verdade.",
+  "E, se um dia aquela garotinha que precisou se esconder conseguir sorrir sem medo novamente, espero que você se lembre de que ela nunca deixou de merecer esse sorriso. Ela só precisava encontrar motivos pra acreditar que ainda existiam coisas bonitas esperando por ela.",
+  "*Eu queria muito ser um desses motivos. ❤️"
+ ],
+ fim:[
+  "Eu escrevi tudo que eu consegui.",
+  "Mas ainda sobrou muita coisa aqui dentro.",
+  "Então eu gravei isso pra você.",
+  "Pra você assistir nos dias bons.",
+  "E principalmente nos dias em que o sorriso não vier fácil.",
+  "Pra lembrar que tem alguém que te escolheu, que te ama do jeito que você é, e que vai estar aqui.",
+  "*Aperta o play, meu amor."
+ ]
+};
+/* ===== FIM ===== */
+
+const q=id=>document.getElementById(id);
+document.querySelectorAll("[data-nome]").forEach(e=>e.textContent=C.nome);
+document.title="Para "+C.nome;
+q("eu").textContent="— "+C.eu;
+q("vid").href=C.video;
+
+/* céu de estrelas e corações */
+const cv=q("sky"),x=cv.getContext("2d"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let W,H,S=[],P=[];
+const mk=r=>({x:Math.random()*W,y:r?Math.random()*H:H+20,s:Math.random()*10+8,v:Math.random()*.35+.15,a:Math.random()*.25+.08,w:Math.random()*6});
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;S=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,p:Math.random()*6}));P=Array.from({length:14},()=>mk(true))}
+function draw(t){x.clearRect(0,0,W,H);
+ x.fillStyle="#f4e9dc";
+ S.forEach(s=>{x.globalAlpha=.35+.45*Math.sin(t/1200+s.p);x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});
+ x.fillStyle="#f0a3ae";
+ P.forEach((p,i)=>{p.y-=p.v;p.x+=Math.sin(t/1500+p.w)*.25;if(p.y<-20)P[i]=mk();x.globalAlpha=p.a;x.font=p.s+"px serif";x.fillText("♥",p.x,p.y)});
+ if(!rm)requestAnimationFrame(draw)}
+rs();addEventListener("resize",rs);draw(0);
+
+/* textos: cada trecho acende quando passa pelo meio da tela */
+const io=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting)i.target.classList.add("on")}),{rootMargin:"-40% 0px -40% 0px"});
+function lines(id,arr,on){arr.forEach(t=>{const p=document.createElement("p");p.className="ln"+(t[0]=="*"?" big":"")+(on?" on":"");p.textContent=t.replace(/^\*/,"");q(id).append(p);if(!on)io.observe(p)})}
+lines("l2",C.carta);lines("l3",C.fim,1);
+
+/* fotos */
+const lb=q("lb");lb.onclick=()=>lb.classList.remove("on");
+C.fotos.forEach((f,i)=>{
+ const fg=document.createElement("figure");fg.className="pol";fg.style.setProperty("--r",(i%2?2.5:-3)+"deg");
+ const im=new Image();im.src=f.src;im.alt=f.txt;im.loading="lazy";
+ im.onerror=()=>{const d=document.createElement("div");d.className="ph";d.textContent="sua foto aqui";im.replaceWith(d)};
+ im.onclick=()=>{lb.firstChild.src=f.src;lb.classList.add("on")};
+ const c=document.createElement("figcaption");c.textContent=f.txt;
+ fg.append(im,c);q("gal").append(fg)});
+
+/* contador */
+const t0=new Date(C.inicio),pad=n=>String(n).padStart(2,"0");
+q("desde").textContent=t0.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"});
+function tick(){const s=Math.floor(Math.max(0,Date.now()-t0)/1e3);
+ q("cd").textContent=Math.floor(s/86400);q("ch").textContent=pad(Math.floor(s/3600)%24);
+ q("cm").textContent=pad(Math.floor(s/60)%60);q("cs").textContent=pad(s%60)}
+tick();setInterval(tick,1000);
+
+q("go").onclick=()=>q("carta").scrollIntoView({behavior:"smooth"});
+
+/* corações ao tocar no botão do vídeo */
+q("vid").addEventListener("click",e=>{
+ for(let i=0;i<18;i++){const h=document.createElement("i");h.className="bh";h.textContent="♥";
+  const a=Math.random()*6.28,d=60+Math.random()*120;
+  h.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-60}px;font-size:${12+Math.random()*16}px`;
+  document.body.append(h);setTimeout(()=>h.remove(),1400)}});
+</script>
+</body>
+</html>
